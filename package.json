@@ -1,0 +1,11 @@
+{
+  "name": "minvol-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MinVol Low-Volume Strength & Hypertrophy Trainer (PWA + Android Capacitor Ready)",
+  "scripts": {
+    "android:init": "npm install @capacitor/core @capacitor/cli @capacitor/android && npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  }
+}
