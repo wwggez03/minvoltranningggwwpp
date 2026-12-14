@@ -2,14 +2,15 @@
 <html lang="th" class="h-full">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>MinVol — ระบบฝึกเวทเทรนนิ่ง Low-Volume Strength &amp; Hypertrophy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MinVol" />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>MinVol — ระบบฝึกเวทเทรนนิ่ง Low-Volume Strength &amp; Hypertrophy</title>
   <!-- 100% Zero-Network Offline Compiled CSS -->
   <style id="offline-css">
 *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e2e8f0}
@@ -378,8 +379,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
     body { font-family: 'Inter', 'Noto Sans Thai', 'Sarabun', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
     button, a, input, select, textarea { touch-action: manipulation; }
-    @media (max-width: 639px) {
+    @media (max-width: 639px), (pointer: coarse) {
       input[type="text"], input[type="number"], select, textarea { font-size: 16px !important; }
+      #theme-toggle-desktop, #theme-toggle-mobile, #mobile-menu-open, #mobile-menu-close {
+        min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+      }
+      #dash-skip-day-btn, #dash-edit-plan-btn, #sess-rpe-guide-btn, #sess-plate-calc-btn, #sess-discard-btn {
+        min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+      }
+    }
+    #theme-toggle-desktop, #theme-toggle-mobile, #mobile-menu-open, #mobile-menu-close {
+      min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    #dash-skip-day-btn, #dash-edit-plan-btn, #sess-rpe-guide-btn, #sess-plate-calc-btn, #sess-discard-btn {
+      min-height: 40px;
     }
     .safe-bottom-nav { padding-bottom: calc(0.45rem + env(safe-area-inset-bottom, 0px)); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -407,8 +420,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
         </button>
       </div>
       <nav id="desktop-nav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1" aria-label="เมนูหลัก"></nav>
-      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-2">
-        <button type="button" id="pwa-install-btn" class="hidden w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">ติดตั้งแอปลงเครื่อง (Install PWA)</button>
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
         <div class="flex items-center justify-between">
           <span id="storage-status-desktop" class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-500"></span> บันทึกอัตโนมัติพร้อม
@@ -2079,7 +2091,32 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
   // =========================================================================
   // 9. VIEW RENDERERS (All 10 Functional Views)
   // =========================================================================
+  const ScreenWakeLock = {
+    sentinel: null,
+    async request() {
+      if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+      if (this.sentinel && !this.sentinel.released) return;
+      try {
+        this.sentinel = await navigator.wakeLock.request('screen');
+        this.sentinel.addEventListener('release', () => { this.sentinel = null; });
+      } catch (_) {}
+    },
+    async release() {
+      if (!this.sentinel) return;
+      try { await this.sentinel.release(); } catch (_) {}
+      this.sentinel = null;
+    },
+    sync() {
+      if (state.activeView === 'session' && state.activeSession && document.visibilityState === 'visible') {
+        this.request();
+      } else {
+        this.release();
+      }
+    }
+  };
+
   function renderCurrentView() {
+    ScreenWakeLock.sync();
     const container = document.getElementById('view-container');
     switch (state.activeView) {
       case 'dashboard': renderDashboard(container); break;
@@ -2798,18 +2835,35 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
       </div>
     `;
 
-    // Event bindings for Session Logger
+    // Event bindings for Session Logger (with negative/range sanitization)
+    const sanitizeSetVal = (field, raw) => {
+      if (raw === '' || raw === null || raw === undefined) return '';
+      const num = Number(raw);
+      if (isNaN(num)) return '';
+      if (field === 'weight') return String(Math.max(0, Math.min(2000, +num.toFixed(2))));
+      if (field === 'reps') return String(Math.max(0, Math.min(200, Math.round(num))));
+      if (field === 'actualRpe') return String(Math.max(0, Math.min(10, +num.toFixed(1))));
+      if (field === 'actualRir') return String(Math.max(0, Math.min(10, +num.toFixed(1))));
+      return String(raw);
+    };
     el.querySelectorAll('[data-set-input]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        if (inp.value !== '' && Number(inp.value) < 0) {
+          inp.value = '0';
+        }
+      });
       inp.addEventListener('change', () => {
         const [field, eIdx, sIdx] = inp.dataset.setInput.split(':');
         const setObj = state.activeSession.exercises[Number(eIdx)].sets[Number(sIdx)];
-        setObj[field] = inp.value;
-        el.querySelectorAll(`[data-set-input="${field}:${eIdx}:${sIdx}"]`).forEach(other => { if (other !== inp) other.value = inp.value; });
-        if (field === 'actualRpe' && inp.value !== '') {
-          setObj.actualRir = String(Math.max(0, +(10 - Number(inp.value)).toFixed(1)));
+        const clean = sanitizeSetVal(field, inp.value);
+        inp.value = clean;
+        setObj[field] = clean;
+        el.querySelectorAll(`[data-set-input="${field}:${eIdx}:${sIdx}"]`).forEach(other => { if (other !== inp) other.value = clean; });
+        if (field === 'actualRpe' && clean !== '') {
+          setObj.actualRir = String(Math.max(0, +(10 - Number(clean)).toFixed(1)));
           el.querySelectorAll(`[data-set-input="actualRir:${eIdx}:${sIdx}"]`).forEach(peer => { peer.value = setObj.actualRir; });
-        } else if (field === 'actualRir' && inp.value !== '') {
-          setObj.actualRpe = String(Math.min(10, +(10 - Number(inp.value)).toFixed(1)));
+        } else if (field === 'actualRir' && clean !== '') {
+          setObj.actualRpe = String(Math.min(10, +(10 - Number(clean)).toFixed(1)));
           el.querySelectorAll(`[data-set-input="actualRpe:${eIdx}:${sIdx}"]`).forEach(peer => { peer.value = setObj.actualRpe; });
         }
         persistState();
@@ -4387,33 +4441,24 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     renderCurrentView();
   }
 
-  window.addEventListener('pagehide', () => { if (saveTimerId) persistState(true); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveTimerId) persistState(true); });
-  // PWA Service Worker & Install Prompt (100% Offline Ready)
-  let deferredInstallPrompt = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    const btn = document.getElementById('pwa-install-btn');
-    if (btn) btn.classList.remove('hidden');
+  window.addEventListener('pagehide', () => { if (saveTimerId) persistState(true); ScreenWakeLock.release(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      if (saveTimerId) persistState(true);
+      ScreenWakeLock.release();
+    } else {
+      ScreenWakeLock.sync();
+    }
   });
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-    init();
-    const instBtn = document.getElementById('pwa-install-btn');
-    if (instBtn) instBtn.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      instBtn.classList.add('hidden');
-    });
-  });
+  window.addEventListener('DOMContentLoaded', init);
 })();
 </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
