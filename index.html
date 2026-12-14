@@ -307,7 +307,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
 .space-y-6 > :not([hidden]) ~ :not([hidden]){margin-top:1.5rem}
 .sticky{position:sticky}
 .tabular-nums{font-variant-numeric:tabular-nums}
-.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-2xl{font-size:1.5rem;line-height:2rem}
 .text-\[10px\]{font-size:10px}
 .text-\[11px\]{font-size:11px}
 .text-amber-600{color:rgb(217,119,6)}
@@ -369,7 +369,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
 .z-30{z-index:30}
 .z-40{z-index:40}
 .z-50{z-index:50}
-@media(min-width:640px){.sm\:block{display:block}.sm\:border{border-width:1px}.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:flex{display:flex}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:gap-4{gap:1rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:hidden{display:none}.sm\:inset-x-auto{left:auto;right:auto}.sm\:items-center{align-items:center}.sm\:items-end{align-items:flex-end}.sm\:items-start{align-items:flex-start}.sm\:justify-between{justify-content:space-between}.sm\:max-w-sm{max-width:24rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:right-4{right:1rem}.sm\:rounded-2xl{border-radius:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:w-auto{width:auto}}
+@media(min-width:640px){.sm\:table-cell{display:table-cell}.sm\:block{display:block}.sm\:border{border-width:1px}.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:flex{display:flex}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:gap-4{gap:1rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:hidden{display:none}.sm\:inset-x-auto{left:auto;right:auto}.sm\:items-center{align-items:center}.sm\:items-end{align-items:flex-end}.sm\:items-start{align-items:flex-start}.sm\:justify-between{justify-content:space-between}.sm\:max-w-sm{max-width:24rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:right-4{right:1rem}.sm\:rounded-2xl{border-radius:1rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:w-auto{width:auto}}
 @media(min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.lg\:bottom-6{bottom:1.5rem}.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:fixed{position:fixed}.lg\:flex{display:flex}.lg\:flex-col{flex-direction:column}.lg\:flex-row{flex-direction:row}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:hidden{display:none}.lg\:inset-y-0{top:0px;bottom:0px}.lg\:pb-10{padding-bottom:2.5rem}.lg\:pl-64{padding-left:16rem}.lg\:top-0{top:0px}.lg\:w-64{width:16rem}}
 @media(min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -656,6 +656,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     { id: 'editor', th: 'แก้ไขโปรแกรม', en: 'Program Editor', icon: 'sliders-horizontal', mobile: false },
     { id: 'library', th: 'คลังท่าฝึก', en: 'Exercise Library', icon: 'book-open', mobile: false },
     { id: 'progress', th: 'ความก้าวหน้า', en: 'Progress', icon: 'trending-up', mobile: true },
+    { id: 'onerm', th: 'คำนวณ 1RM', en: '1RM Calculator', icon: 'calculator', mobile: false },
     { id: 'recovery', th: 'ความล้าและการฟื้นตัว', en: 'Recovery', icon: 'heart-pulse', mobile: true },
     { id: 'history', th: 'ประวัติการฝึก', en: 'History', icon: 'history', mobile: false },
     { id: 'evidence', th: 'หลักฐานทางวิชาการ', en: 'Evidence Library', icon: 'graduation-cap', mobile: false },
@@ -1967,6 +1968,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
   // =========================================================================
   const SVG_ICONS = {
     'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    'calculator': '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="10" y2="10"/><line x1="12" x2="12" y1="10" y2="10"/><line x1="16" x2="16" y1="10" y2="10"/><line x1="8" x2="8" y1="14" y2="14"/><line x1="12" x2="12" y1="14" y2="14"/><line x1="16" x2="16" y1="14" y2="14"/><line x1="8" x2="12" y1="18" y2="18"/><line x1="16" x2="16" y1="18" y2="18"/>',
     'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
     'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
     'x': '<path d="M18 6 6 18M6 6l12 12"/>',
@@ -2225,6 +2227,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
       case 'editor': renderEditor(container); break;
       case 'library': renderLibrary(container); break;
       case 'progress': renderProgress(container); break;
+      case 'onerm': renderOneRmCalculator(container); break;
       case 'recovery': renderRecovery(container); break;
       case 'history': renderHistory(container); break;
       case 'evidence': renderEvidence(container); break;
@@ -3944,6 +3947,309 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
   }
 
   // --- VIEW 7: FATIGUE & RECOVERY MONITORING ---
+
+  // --- VIEW 6B: 1RM CALCULATOR (Evidence-Based RIR-Adjusted Epley + Brzycki + Lombardi) ---
+  function renderOneRmCalculator(el) {
+    const inc = Number(state.profile.weightIncrement || 2.5);
+    const roundInc = (val) => Math.max(0, Math.round(val / inc) * inc);
+
+    const loggedBestMap = {};
+    (state.history || []).forEach(sess => {
+      (sess.exercises || []).forEach(ex => {
+        (ex.sets || []).forEach(st => {
+          if (st.completed && !st.isWarmup && Number(st.weight) > 0 && Number(st.reps) > 0) {
+            const est = ProgressionEngine.estimate1RM(st.weight, st.reps, st.actualRpe, st.actualRir);
+            if (est && (!loggedBestMap[ex.exerciseId] || est > loggedBestMap[ex.exerciseId].est)) {
+              loggedBestMap[ex.exerciseId] = {
+                exerciseId: ex.exerciseId,
+                name: EXERCISE_MAP[ex.exerciseId]?.name || ex.exerciseId,
+                weight: Number(st.weight),
+                reps: Number(st.reps),
+                rpe: st.actualRpe !== '' && st.actualRpe !== undefined ? Number(st.actualRpe) : '',
+                rir: st.actualRir !== '' && st.actualRir !== undefined ? Number(st.actualRir) : '',
+                est
+              };
+            }
+          }
+        });
+      });
+    });
+    const loggedList = Object.values(loggedBestMap).sort((a, b) => b.est - a.est);
+
+    el.innerHTML = `
+      <div class="space-y-5">
+        <div class="mv-hero-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">RIR-Adjusted Epley</span>
+            ${badgeHtml('estimated')}
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">คำนวณ 1RM (One-Rep Max)</h1>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">ประเมินน้ำหนักสูงสุดที่ยกได้ 1 ครั้ง พร้อมตาราง %1RM และน้ำหนักแนะนำตาม RPE/RIR โดยไม่ต้องทดสอบจนหมดแรง</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          ${loggedList.length > 0 ? `
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <label for="onerm-history-pick" class="text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">ดึงสถิติจากการฝึกจริง:</label>
+              <select id="onerm-history-pick" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+                <option value="">— เลือกท่าที่เคยบันทึกเพื่อกรอกอัตโนมัติ —</option>
+                ${loggedList.map(item => `<option value="${esc(item.exerciseId)}">${esc(item.name)} (${item.weight} กก. × ${item.reps} ครั้ง${item.rpe !== '' ? ` @RPE ${item.rpe}` : ''})</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="onerm-weight" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">น้ำหนักที่ยก (กก.)</label>
+              <input type="number" id="onerm-weight" inputmode="decimal" step="0.5" min="0" max="2000" value="80" placeholder="เช่น 80" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-center font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="onerm-reps" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">จำนวนครั้ง (Reps)</label>
+              <input type="number" id="onerm-reps" inputmode="numeric" step="1" min="1" max="30" value="5" placeholder="1–12" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-center font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="onerm-rpe" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">ความหนัก (RPE)</label>
+              <input type="number" id="onerm-rpe" inputmode="decimal" step="0.5" min="6" max="10" value="8" placeholder="6–10" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-center tabular-nums" />
+            </div>
+            <div>
+              <label for="onerm-rir" class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">เหลือแรง (RIR)</label>
+              <input type="number" id="onerm-rir" inputmode="decimal" step="0.5" min="0" max="4" value="2" placeholder="0–4" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-center tabular-nums" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-500">เลือก RIR ด่วน:</span>
+            ${[
+              { rir: 0, label: 'RIR 0 (หมดแรง)' },
+              { rir: 1, label: 'RIR 1 (RPE 9)' },
+              { rir: 2, label: 'RIR 2 (RPE 8)' },
+              { rir: 3, label: 'RIR 3 (RPE 7)' }
+            ].map(p => `<button type="button" data-onerm-rir-preset="${p.rir}" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-blue-50 dark:hover:bg-blue-950/50">${p.label}</button>`).join('')}
+          </div>
+        </div>
+
+        <div id="onerm-results" class="space-y-5"></div>
+      </div>
+    `;
+
+    const wEl = document.getElementById('onerm-weight');
+    const rEl = document.getElementById('onerm-reps');
+    const rpeEl = document.getElementById('onerm-rpe');
+    const rirEl = document.getElementById('onerm-rir');
+    const outEl = document.getElementById('onerm-results');
+
+    const computeAndRender = () => {
+      const w = Math.max(0, Math.min(2000, Number(wEl.value || 0)));
+      const reps = Math.max(0, Math.min(30, Math.round(Number(rEl.value || 0))));
+      let rir = 0;
+      if (rirEl.value !== '' && !isNaN(Number(rirEl.value))) {
+        rir = Math.max(0, Math.min(4, Number(rirEl.value)));
+      } else if (rpeEl.value !== '' && !isNaN(Number(rpeEl.value))) {
+        rir = Math.max(0, Math.min(4, +(10 - Number(rpeEl.value)).toFixed(1)));
+      }
+
+      if (w <= 0 || reps <= 0) {
+        outEl.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center text-sm text-slate-500">กรอกน้ำหนัก (มากกว่า 0 กก.) และจำนวนครั้ง เพื่อคำนวณค่า 1RM โดยประมาณ</div>`;
+        return;
+      }
+
+      const effReps = reps + rir;
+      const epley = effReps <= 1 ? w : +(w * (1 + effReps / 30)).toFixed(1);
+      const brzycki = effReps <= 1 ? w : (effReps < 37 ? +(w * (36 / (37 - effReps))).toFixed(1) : null);
+      const lombardi = effReps <= 1 ? w : +(w * Math.pow(effReps, 0.10)).toFixed(1);
+
+      const pctRows = [
+        { pct: 100, reps: '1 RM', use: 'ความแข็งแรงสูงสุด (Max Strength)' },
+        { pct: 95, reps: '2 RM', use: 'กำลังสูงสุด / เปลี่ยนผ่านสู่ Peak' },
+        { pct: 90, reps: '3–4 RM', use: 'ความแข็งแรง (Heavy Strength)' },
+        { pct: 85, reps: '5–6 RM', use: 'Strength-Hypertrophy (Top Set)' },
+        { pct: 80, reps: '7–8 RM', use: 'สร้างกล้ามเนื้อ + แรง (Hypertrophy)' },
+        { pct: 75, reps: '9–10 RM', use: 'สร้างกล้ามเนื้อ (Hypertrophy)' },
+        { pct: 70, reps: '11–12 RM', use: 'กล้ามเนื้อ / Back-off Set' },
+        { pct: 65, reps: '13–15 RM', use: 'ฝึกเทคนิค / Metabolic Volume' },
+        { pct: 60, reps: 'Warm-up', use: 'วอร์มอัพเตรียมข้อต่อและระบบประสาท' }
+      ];
+
+      const rpeLevels = [10, 9, 8, 7];
+      const repTargets = [1, 3, 5, 6, 8, 10];
+      const loadForRepRpe = (targetReps, targetRpe) => {
+        const eff = targetReps + Math.max(0, 10 - targetRpe);
+        const raw = eff <= 1 ? epley : epley / (1 + eff / 30);
+        return roundInc(raw);
+      };
+
+      const highRepWarn = reps > 10 ? `
+        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-300">
+          <strong>ข้อควรระวังความคลาดเคลื่อน:</strong> จำนวนครั้งมากกว่า 10 ครั้ง (ตอนนี้ ${reps} ครั้ง) สูตรเชิงเส้นอย่าง Epley/Brzycki มักประเมิน 1RM คลาดเคลื่อนสูงขึ้น แนะนำใช้ข้อมูลช่วง 1–10 ครั้ง (RIR 0–3) เพื่อความแม่นยำสูงสุด
+        </div>
+      ` : '';
+
+      outEl.innerHTML = `
+        ${highRepWarn}
+
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div class="mv-kpi-card col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4" style="--kpi-accent:#2563eb">
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+              <span>e1RM หลัก (Epley)</span>
+              ${badgeHtml('estimated')}
+            </div>
+            <div id="onerm-epley-val" class="text-3xl font-bold tabular-nums text-blue-600 dark:text-blue-400">${epley} <span class="text-sm font-normal text-slate-500">กก.</span></div>
+            <div class="text-[11px] text-slate-500 mt-1">Effective Reps: ${reps} + ${rir} RIR = ${effReps}</div>
+          </div>
+
+          <div class="mv-kpi-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4" style="--kpi-accent:#6366f1">
+            <div class="text-xs text-slate-500 mb-1">สูตร Brzycki</div>
+            <div class="text-2xl font-bold tabular-nums">${brzycki !== null ? brzycki : '—'} <span class="text-xs font-normal text-slate-500">กก.</span></div>
+            <div class="text-[11px] text-slate-500 mt-1">แม่นยำช่วง &lt; 10 ครั้ง</div>
+          </div>
+
+          <div class="mv-kpi-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4" style="--kpi-accent:#0ea5e9">
+            <div class="text-xs text-slate-500 mb-1">สูตร Lombardi</div>
+            <div class="text-2xl font-bold tabular-nums">${lombardi} <span class="text-xs font-normal text-slate-500">กก.</span></div>
+            <div class="text-[11px] text-slate-500 mt-1">แบบยกกำลัง (W × R^0.10)</div>
+          </div>
+
+          <div class="mv-kpi-card col-span-2 sm:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4" style="--kpi-accent:#10b981">
+            <div class="text-xs text-slate-500 mb-1">ปัดตามขั้นน้ำหนัก (${inc} กก.)</div>
+            <div class="text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">${roundInc(epley)} <span class="text-xs font-normal text-slate-500">กก.</span></div>
+            <div class="text-[11px] text-slate-500 mt-1">85% Top Set ≈ ${roundInc(epley * 0.85)} กก.</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="mb-3">
+            <h2 class="font-bold text-base">ตารางเปอร์เซ็นต์น้ำหนักฝึก (%1RM)</h2>
+            <p class="text-xs text-slate-500">คำนวณจาก Epley e1RM (${epley} กก.) ปัดเศษตามขั้นน้ำหนัก ${inc} กก.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-2 pr-2">%1RM</th>
+                  <th class="py-2 px-2">ช่วงครั้ง</th>
+                  <th class="py-2 px-2 text-right">น้ำหนักแนะนำ</th>
+                  <th class="py-2 pl-2 hidden sm:table-cell">การใช้งาน</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${pctRows.map(row => {
+                  const exactW = +(epley * (row.pct / 100)).toFixed(1);
+                  const roundedW = roundInc(exactW);
+                  return `<tr>
+                    <td class="py-2.5 pr-2 font-bold tabular-nums ${row.pct >= 85 ? 'text-blue-600 dark:text-blue-400' : ''}">${row.pct}%</td>
+                    <td class="py-2.5 px-2 text-slate-600 dark:text-slate-300 tabular-nums">${row.reps}</td>
+                    <td class="py-2.5 px-2 text-right font-bold tabular-nums">${roundedW} กก. <span class="text-[11px] font-normal text-slate-400">(${exactW})</span></td>
+                    <td class="py-2.5 pl-2 text-xs text-slate-500 hidden sm:table-cell">${row.use}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+          <div class="mb-3">
+            <h2 class="font-bold text-base">ตารางน้ำหนักแนะนำตาม Reps × RPE</h2>
+            <p class="text-xs text-slate-500">เหมาะสำหรับจัดน้ำหนัก Top Set และ Back-off Set แบบ Autoregulation (หน่วย: กก. ปัดตามขั้น ${inc} กก.)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse tabular-nums">
+              <thead>
+                <tr class="text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-2 text-left">Reps</th>
+                  ${rpeLevels.map(rpe => `<th class="py-2 px-2">RPE ${rpe}<div class="text-[10px] font-normal">RIR ${10 - rpe}</div></th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${repTargets.map(rep => `<tr>
+                  <td class="py-2.5 text-left font-bold">${rep} ครั้ง</td>
+                  ${rpeLevels.map(rpe => `<td class="py-2.5 px-2 ${rpe === 8 ? 'font-bold text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/30' : 'text-slate-700 dark:text-slate-300'}">${loadForRepRpe(rep, rpe)}</td>`).join('')}
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-1">
+          <div class="font-semibold text-slate-700 dark:text-slate-300">หมายเหตุทางวิชาการ (ข้อจำกัดของค่าประมาณ 1RM)</div>
+          <p>ค่า e1RM เป็นการประเมินเชิงคณิตศาสตร์ (Estimated / Inferred) ไม่ใช่ค่าน้ำหนักสูงสุดจริงจากการทดสอบ 1RM โดยตรง ความแม่นยำสูงสุดอยู่ในช่วง 1–10 ครั้ง (โดยเฉพาะ 1–6 ครั้งที่ RIR 0–3) และอาจแตกต่างกันตามประเภทท่าฝึก (ท่า Compound vs Isolation) และสัดส่วนกล้ามเนื้อของแต่ละบุคคล</p>
+        </div>
+      `;
+    };
+
+    const sanitizeNum = (inp, min, max, isInt) => {
+      if (inp.value === '') return;
+      let v = Number(inp.value);
+      if (isNaN(v)) { inp.value = ''; return; }
+      if (v < min) v = min;
+      if (v > max) v = max;
+      if (isInt) v = Math.round(v);
+      inp.value = String(v);
+    };
+
+    wEl.addEventListener('input', () => {
+      if (wEl.value !== '' && Number(wEl.value) < 0) wEl.value = '0';
+      computeAndRender();
+    });
+    wEl.addEventListener('change', () => { sanitizeNum(wEl, 0, 2000, false); computeAndRender(); });
+
+    rEl.addEventListener('input', () => {
+      if (rEl.value !== '' && Number(rEl.value) < 0) rEl.value = '1';
+      computeAndRender();
+    });
+    rEl.addEventListener('change', () => { sanitizeNum(rEl, 1, 30, true); computeAndRender(); });
+
+    rpeEl.addEventListener('input', () => {
+      if (rpeEl.value !== '' && !isNaN(Number(rpeEl.value))) {
+        const clamped = Math.max(6, Math.min(10, Number(rpeEl.value)));
+        rirEl.value = String(Math.max(0, Math.min(4, +(10 - clamped).toFixed(1))));
+      }
+      computeAndRender();
+    });
+    rpeEl.addEventListener('change', () => { sanitizeNum(rpeEl, 6, 10, false); computeAndRender(); });
+
+    rirEl.addEventListener('input', () => {
+      if (rirEl.value !== '' && !isNaN(Number(rirEl.value))) {
+        const clamped = Math.max(0, Math.min(4, Number(rirEl.value)));
+        rpeEl.value = String(Math.max(6, Math.min(10, +(10 - clamped).toFixed(1))));
+      }
+      computeAndRender();
+    });
+    rirEl.addEventListener('change', () => { sanitizeNum(rirEl, 0, 4, false); computeAndRender(); });
+
+    el.querySelectorAll('[data-onerm-rir-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rirVal = Number(btn.dataset.onermRirPreset);
+        rirEl.value = String(rirVal);
+        rpeEl.value = String(10 - rirVal);
+        computeAndRender();
+      });
+    });
+
+    const histSel = document.getElementById('onerm-history-pick');
+    if (histSel) {
+      histSel.addEventListener('change', () => {
+        const found = loggedBestMap[histSel.value];
+        if (!found) return;
+        wEl.value = String(found.weight);
+        rEl.value = String(found.reps);
+        if (found.rir !== '') {
+          rirEl.value = String(Math.max(0, Math.min(4, found.rir)));
+          rpeEl.value = String(Math.max(6, Math.min(10, +(10 - Number(rirEl.value)).toFixed(1))));
+        } else if (found.rpe !== '') {
+          rpeEl.value = String(Math.max(6, Math.min(10, found.rpe)));
+          rirEl.value = String(Math.max(0, Math.min(4, +(10 - Number(rpeEl.value)).toFixed(1))));
+        } else {
+          rirEl.value = '0';
+          rpeEl.value = '10';
+        }
+        computeAndRender();
+      });
+    }
+
+    computeAndRender();
+  }
+
   function renderRecovery(el) {
     const evalRes = FatigueEngine.evaluate(state.recoveryLogs, state.profile.fatigueHeuristics);
 
