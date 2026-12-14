@@ -376,29 +376,125 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
   </style>
   <!-- Zero Chart.js / Lucide CDN overhead: inline SVG icons & charts -->
   <style>
+    :root {
+      --mv-bg: #f3f6fb;
+      --mv-surface: #ffffff;
+      --mv-border: #e2e8f0;
+      --mv-accent: #2563eb;
+      --mv-accent-2: #4f46e5;
+      --mv-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --mv-shadow-cta: 0 2px 8px rgba(37, 99, 235, 0.28);
+    }
+    html.dark {
+      --mv-bg: #080c15;
+      --mv-surface: #0f172a;
+      --mv-border: #1e293b;
+      --mv-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 16px rgba(0, 0, 0, 0.22);
+      --mv-shadow-cta: 0 2px 10px rgba(37, 99, 235, 0.38);
+    }
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Inter', 'Noto Sans Thai', 'Sarabun', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', 'Sarabun', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      background-color: var(--mv-bg);
+      text-rendering: optimizeLegibility;
+    }
     button, a, input, select, textarea { touch-action: manipulation; }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+    input[type="text"], input[type="number"], select, textarea {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+      outline: none;
+    }
+    /* Refined lightweight card elevation (zero heavy blur/GPU cost) */
+    #view-container .rounded-2xl.border {
+      box-shadow: var(--mv-shadow-card);
+    }
+    /* Brand badge & Hero ambient tint (static CSS gradient, 0% CPU/GPU animation) */
+    .mv-brand-badge {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #4f46e5 100%);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+    .mv-hero-card {
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 55%), var(--mv-surface);
+      border-top: 3px solid var(--mv-accent);
+    }
+    html.dark .mv-hero-card {
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 55%), var(--mv-surface);
+    }
+    .mv-cta-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: var(--mv-shadow-cta);
+    }
+    .mv-cta-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+    .mv-kpi-card { position: relative; overflow: hidden; }
+    .mv-kpi-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--kpi-accent, #2563eb); opacity: 0.85;
+    }
+    .mv-timer-bar {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 60%, #4338ca 100%);
+    }
+    .mv-sheet-handle {
+      width: 2.5rem; height: 0.25rem; border-radius: 9999px;
+      background-color: #cbd5e1; margin: 0.5rem auto 0;
+    }
+    html.dark .mv-sheet-handle { background-color: #334155; }
+    /* Solid crisp sticky surfaces instead of expensive backdrop-blur */
+    .mv-sticky-bar {
+      background-color: #ffffff;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+    }
+    html.dark .mv-sticky-bar {
+      background-color: #0f172a;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    }
+    .mv-bottom-nav {
+      background-color: #ffffff;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+    html.dark .mv-bottom-nav {
+      background-color: #0f172a;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.45);
+    }
     @media (max-width: 639px), (pointer: coarse) {
       input[type="text"], input[type="number"], select, textarea { font-size: 16px !important; }
-      #theme-toggle-desktop, #theme-toggle-mobile, #mobile-menu-open, #mobile-menu-close {
+      #theme-toggle-desktop, #theme-toggle-mobile, #mobile-menu-open, #mobile-menu-close, #modal-close-btn {
         min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
       }
       #dash-skip-day-btn, #dash-edit-plan-btn, #sess-rpe-guide-btn, #sess-plate-calc-btn, #sess-discard-btn {
         min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
       }
     }
-    #theme-toggle-desktop, #theme-toggle-mobile, #mobile-menu-open, #mobile-menu-close {
+    #theme-toggle-desktop, #theme-toggle-mobile, #mobile-menu-open, #mobile-menu-close, #modal-close-btn {
       min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center;
     }
     #dash-skip-day-btn, #dash-edit-plan-btn, #sess-rpe-guide-btn, #sess-plate-calc-btn, #sess-discard-btn {
       min-height: 40px;
     }
+    .mv-progress-track { height: 6px; border-radius: 9999px; background-color: #e2e8f0; overflow: hidden; }
+    html.dark .mv-progress-track { background-color: #1e293b; }
+    .mv-progress-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #10b981, #2563eb); transition: width 0.25s ease; }
+    .mv-set-done { border-left: 4px solid #10b981 !important; }
+    .mv-step-pill { width: 1.6rem; height: 1.6rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
     .safe-bottom-nav { padding-bottom: calc(0.45rem + env(safe-area-inset-bottom, 0px)); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .drag-over { border-color: #2563eb !important; background-color: rgba(37, 99, 235, 0.08) !important; }
-    .tab-btn-active { background-color: #2563eb; color: #ffffff; }
+    .tab-btn-active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { opacity: 0.7; }
   </style>
@@ -409,7 +505,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 z-30">
       <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs tracking-tight shadow-sm">MV</div>
+          <div class="w-9 h-9 rounded-xl mv-brand-badge text-white flex items-center justify-center font-bold text-xs tracking-tight">MV</div>
           <div>
             <div class="font-bold text-sm tracking-tight leading-tight">MinVol</div>
             <div class="text-[11px] text-slate-500 dark:text-slate-400">Low-Volume Trainer</div>
@@ -431,14 +527,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     </aside>
 
     <!-- Mobile Top Header -->
-    <header class="lg:hidden sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+    <header class="lg:hidden sticky top-0 z-30 mv-sticky-bar border-b border-slate-200 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <button type="button" id="mobile-menu-open" aria-label="เปิดเมนู" class="p-2 -ml-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
         </button>
-        <div>
-          <div class="font-bold text-sm leading-tight">MinVol</div>
-          <div id="mobile-header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">ภาพรวม</div>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg mv-brand-badge text-white flex items-center justify-center font-bold text-[10px] tracking-tight">MV</div>
+          <div>
+            <div class="font-bold text-sm leading-tight tracking-tight">MinVol</div>
+            <div id="mobile-header-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">ภาพรวม</div>
+          </div>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
@@ -467,7 +566,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     <!-- Main Content -->
     <main class="flex-1 lg:pl-64 pb-24 lg:pb-10">
       <!-- Persistent Active Rest Timer Bar (when running on any page) -->
-      <div id="global-timer-bar" class="hidden sticky top-14 lg:top-0 z-20 bg-blue-600 text-white px-4 py-2.5 shadow-md">
+      <div id="global-timer-bar" class="hidden sticky top-14 lg:top-0 z-20 mv-timer-bar text-white px-4 py-2.5 shadow-md">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
@@ -491,13 +590,14 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     </main>
 
     <!-- Mobile Bottom Quick Nav -->
-    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-1.5 pt-1.5 safe-bottom-nav grid grid-cols-5 gap-1 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]" id="mobile-bottom-nav" aria-label="เมนูด่วน"></nav>
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 mv-bottom-nav border-t border-slate-200 dark:border-slate-800 px-1.5 pt-1.5 safe-bottom-nav grid grid-cols-5 gap-1 shadow-[0_-2px_10px_rgba(0,0,0,0.04)]" id="mobile-bottom-nav" aria-label="เมนูด่วน"></nav>
   </div>
 
   <!-- Reusable Modal (Bottom Sheet on Mobile, Centered Card on Desktop) -->
-  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div id="modal-card" class="bg-white dark:bg-slate-900 border-t sm:border border-slate-200 dark:border-slate-800 rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+      <div class="sm:hidden"><div class="mv-sheet-handle"></div></div>
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
         <h3 id="modal-title" class="font-bold text-base"></h3>
         <button type="button" id="modal-close-btn" aria-label="ปิดหน้าต่าง" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -2078,10 +2178,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
     document.getElementById('mobile-bottom-nav').innerHTML = NAV_ITEMS.filter(n => n.mobile).map(item => {
       const isAct = item.id === active;
       const shortLabel = item.id === 'plans' ? 'แผนฝึก' : item.id === 'session' ? 'ฝึกวันนี้' : item.id === 'progress' ? 'กราฟ' : item.id === 'recovery' ? 'ฟื้นตัว' : 'ภาพรวม';
-      return `<button type="button" data-nav="${item.id}" class="flex flex-col items-center justify-center min-h-[48px] py-1 px-1 rounded-xl text-[11px] font-medium transition ${
+      return `<button type="button" data-nav="${item.id}" class="relative flex flex-col items-center justify-center min-h-[48px] py-1 px-1 rounded-xl text-[11px] font-medium transition ${
         isAct ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-semibold' : 'text-slate-500 dark:text-slate-400'
       }">
-        ${iconSvg(item.icon, "w-5 h-5 mb-0.5")}
+        ${iconSvg(item.icon, "w-5 h-5 mb-0.5")}${item.id === "session" && state.activeSession ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 absolute top-1.5 right-3"></span>' : ""}
         <span class="truncate max-w-full leading-tight">${shortLabel}</span>
       </button>`;
     }).join('');
@@ -2171,10 +2271,10 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
               ${state.returnToTrainingActive ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300">Return-to-Training Active</span>' : ''}
             </div>
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">ภาพรวมการฝึก (Dashboard)</h1>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Train Efficiently. Progress Consistently. Recover Adequately. Adapt Intelligently.</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">${state.activeSession ? "มีเซสชันกำลังฝึกค้างไว้ — กดปุ่มด้านล่างเพื่อทำต่อได้ทันที" : `โปรแกรมวันนี้: ${esc(todayWorkout?.name || "-")} • ${todayWorkout?.exercises?.length || 0} ท่า (~${estToday.totalMin} นาที)`}</p>
           </div>
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
-            <button type="button" id="dash-start-btn" class="col-span-2 sm:col-span-1 justify-center px-4 py-3 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center gap-2 shadow-sm">
+            <button type="button" id="dash-start-btn" class="col-span-2 sm:col-span-1 justify-center px-4 py-3 sm:py-2.5 rounded-xl mv-cta-primary text-white text-sm font-semibold flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg> ${state.activeSession ? 'ฝึกต่อจากที่ค้างไว้' : 'เริ่มฝึกวันนี้'}
             </button>
             <button type="button" id="dash-switch-btn" class="justify-center px-3 sm:px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
@@ -2188,7 +2288,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
 
         <!-- KPI Row (Compact 2-Col on Mobile) -->
         <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="mv-kpi-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4" style="--kpi-accent:#2563eb">
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
               <span>ความก้าวหน้าสัปดาห์นี้ (7 วันล่าสุด)</span>
               ${badgeHtml('observed')}
@@ -2197,7 +2297,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
             <div class="text-xs text-slate-500 mt-1">${adherencePct !== null ? `Adherence: ${adherencePct}%` : 'Rolling Sequence (ไม่ยึดวัน)'}</div>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="mv-kpi-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4" style="--kpi-accent:#10b981">
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
               <span>สถานะการฟื้นตัว (Recovery)</span>
               ${badgeHtml(recEval.score !== null ? 'estimated' : 'pending')}
@@ -2208,7 +2308,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
             <div class="text-xs text-slate-500 mt-1.5">${recEval.score !== null ? `Operational Score: ${recEval.score}/100` : 'บันทึกอย่างน้อย 2 ครั้งเพื่อดูแนวโน้ม'}</div>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="mv-kpi-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4" style="--kpi-accent:#6366f1">
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
               <span>ปริมาณเซตฝึก (Weekly Working Sets)</span>
               ${badgeHtml(logged7d.sessionCount > 0 ? 'observed' : 'estimated')}
@@ -2217,7 +2317,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
             <div class="text-xs text-slate-500 mt-1">Hard Sets (RPE ≥ 7): ${logged7d.totalHardSets} เซต</div>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="mv-kpi-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4" style="--kpi-accent:#0ea5e9">
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
               <span>เวลาฝึกโดยประมาณวันนี้</span>
               ${badgeHtml('estimated')}
@@ -2678,20 +2778,25 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
 
     el.innerHTML = `
       <div class="space-y-5">
-        <!-- Session Sticky Top Summary -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[11px] font-semibold">กำลังบันทึก (Auto-saved)</span>
-              <span class="text-xs text-slate-500 tabular-nums">เสร็จแล้ว ${completedWorking}/${totalWorking} Working Sets</span>
+        <!-- Session Summary + Live Progress Bar -->
+        <div class="mv-hero-card border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 text-[11px] font-semibold">กำลังฝึก • บันทึกอัตโนมัติ</span>
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">เสร็จแล้ว ${completedWorking}/${totalWorking} เซต (${totalWorking > 0 ? Math.round((completedWorking / totalWorking) * 100) : 0}%)</span>
+              </div>
+              <h1 class="font-bold text-lg mt-1 tracking-tight truncate">${esc(sess.workoutName)}</h1>
+              <div class="mv-progress-track mt-2 max-w-md">
+                <div class="mv-progress-fill" style="width:${totalWorking > 0 ? Math.min(100, Math.round((completedWorking / totalWorking) * 100)) : 0}%"></div>
+              </div>
             </div>
-            <h1 class="font-bold text-lg mt-1">${esc(sess.workoutName)}</h1>
-          </div>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
-            <button type="button" id="sess-finish-btn" class="col-span-2 sm:col-span-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">จบและบันทึก Session</button>
-            <button type="button" id="sess-rpe-guide-btn" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">ตาราง RPE/RIR</button>
-            <button type="button" id="sess-plate-calc-btn" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">คำนวณแผ่นเหล็ก</button>
-            <button type="button" id="sess-discard-btn" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border border-rose-300 text-rose-600 dark:border-rose-800 dark:text-rose-400 text-xs font-semibold">ยกเลิก Session</button>
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
+              <button type="button" id="sess-finish-btn" class="col-span-2 sm:col-span-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">จบและบันทึก Session</button>
+              <button type="button" id="sess-rpe-guide-btn" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">ตาราง RPE/RIR</button>
+              <button type="button" id="sess-plate-calc-btn" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold">คำนวณแผ่นเหล็ก</button>
+              <button type="button" id="sess-discard-btn" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/60 text-xs font-medium">ยกเลิก Session</button>
+            </div>
           </div>
         </div>
 
@@ -2705,10 +2810,17 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
             return `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 ${exLog.skipped ? 'opacity-60' : ''}">
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
                 <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h2 class="font-bold text-base">${exIdx + 1}. ${esc(meta?.name || exLog.exerciseId)}</h2>
-                    <span class="text-xs text-slate-500">(${esc(meta?.th || '')})</span>
-                  </div>
+                  ${(() => {
+                    const exDone = exLog.sets.filter(s => s.completed && !s.isWarmup).length;
+                    const exTot = exLog.sets.filter(s => !s.isWarmup).length;
+                    const allDone = exTot > 0 && exDone >= exTot;
+                    return `<div class="flex flex-wrap items-center gap-2">
+                      <span class="mv-step-pill ${allDone ? 'bg-emerald-600 text-white' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'}">${allDone ? '✓' : (exIdx + 1)}</span>
+                      <h2 class="font-bold text-base tracking-tight">${esc(meta?.name || exLog.exerciseId)}</h2>
+                      <span class="text-xs text-slate-500">(${esc(meta?.th || '')})</span>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${allDone ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${exDone}/${exTot} เซต</span>
+                    </div>`;
+                  })()}
                   <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                     <strong>Planned:</strong> ${exLog.plannedSets} เซต × ${esc(exLog.plannedReps)} ครั้ง • เป้าหมาย RPE ${exLog.targetRpe} (RIR ${exLog.targetRir}) • พัก ${exLog.restSec} วิ
                   </div>
@@ -2739,7 +2851,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
                     const workIdx = exLog.sets.slice(0, sIdx).filter(x => !x.isWarmup).length;
                     const label = st.isWarmup ? 'Warm-up' : (exLog.setStructure === 'top_backoff' ? (workIdx === 0 ? 'Top Set' : 'Back-off') : 'Working');
                     const cls = st.isWarmup ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : (label === 'Top Set' ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300');
-                    return `<div class="p-3 rounded-xl border ${st.completed ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/25' : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40'} space-y-2.5">
+                    return `<div class="p-3.5 rounded-xl border ${st.completed ? 'mv-set-done border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/25' : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40'} space-y-2.5">
                       <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                           <span class="font-bold text-xs tabular-nums text-slate-500">#${sIdx + 1}</span>
@@ -2754,22 +2866,22 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;fon
                           </button>
                         </div>
                       </div>
-                      <div class="grid grid-cols-4 gap-2">
+                      <div class="grid grid-cols-2 gap-2.5">
                         <div>
-                          <label class="block text-[10px] text-slate-500 mb-0.5">น้ำหนัก (กก.)</label>
-                          <input type="number" inputmode="decimal" step="0.5" min="0" data-set-input="weight:${exIdx}:${sIdx}" value="${esc(st.weight)}" placeholder="กก." class="w-full px-2 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums" />
+                          <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">น้ำหนัก (กก.)</label>
+                          <input type="number" inputmode="decimal" step="0.5" min="0" data-set-input="weight:${exIdx}:${sIdx}" value="${esc(st.weight)}" placeholder="เช่น 60" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums font-semibold" />
                         </div>
                         <div>
-                          <label class="block text-[10px] text-slate-500 mb-0.5">ครั้ง</label>
-                          <input type="number" inputmode="numeric" step="1" min="0" data-set-input="reps:${exIdx}:${sIdx}" value="${esc(st.reps)}" placeholder="ครั้ง" class="w-full px-2 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums" />
+                          <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">จำนวนครั้ง (Reps)</label>
+                          <input type="number" inputmode="numeric" step="1" min="0" data-set-input="reps:${exIdx}:${sIdx}" value="${esc(st.reps)}" placeholder="${esc(exLog.plannedReps)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums font-semibold" />
                         </div>
                         <div>
-                          <label class="block text-[10px] text-slate-500 mb-0.5">RPE</label>
-                          <input type="number" inputmode="decimal" step="0.5" min="5" max="10" data-set-input="actualRpe:${exIdx}:${sIdx}" value="${esc(st.actualRpe)}" placeholder="${exLog.targetRpe}" class="w-full px-2 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums" />
+                          <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">ความหนัก (RPE)</label>
+                          <input type="number" inputmode="decimal" step="0.5" min="5" max="10" data-set-input="actualRpe:${exIdx}:${sIdx}" value="${esc(st.actualRpe)}" placeholder="เป้า ${exLog.targetRpe}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums" />
                         </div>
                         <div>
-                          <label class="block text-[10px] text-slate-500 mb-0.5">RIR</label>
-                          <input type="number" inputmode="decimal" step="0.5" min="0" max="5" data-set-input="actualRir:${exIdx}:${sIdx}" value="${esc(st.actualRir)}" placeholder="${exLog.targetRir}" class="w-full px-2 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums" />
+                          <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">เหลือแรง (RIR)</label>
+                          <input type="number" inputmode="decimal" step="0.5" min="0" max="5" data-set-input="actualRir:${exIdx}:${sIdx}" value="${esc(st.actualRir)}" placeholder="เป้า ${exLog.targetRir}" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-center tabular-nums" />
                         </div>
                       </div>
                     </div>`;
