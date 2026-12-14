@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minvol-pwa-v4-offline';
+const CACHE_NAME = 'minvol-pwa-v6-offline';
 const CORE_ASSETS = [
   './',
   './index.html',
